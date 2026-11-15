@@ -1,0 +1,40 @@
+name: zero_cached_thumbnail
+description: Cross-platform video-thumbnail Flutter plugin. Native APIs only (MediaMetadataRetriever / AVFoundation / Media Foundation). On-disk JPEG cache with LRU eviction and concurrent decode dedup.
+version: 0.2.0
+homepage: https://github.com/PublicOS-dev/zero_cached_thumbnail
+repository: https://github.com/PublicOS-dev/zero_cached_thumbnail
+issue_tracker: https://github.com/PublicOS-dev/zero_cached_thumbnail/issues
+
+topics:
+  - video
+  - thumbnail
+  - cache
+  - media
+
+environment:
+  sdk: ^3.0.0
+  flutter: '>=3.7.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  path_provider: ^2.1.0
+  crypto: ^3.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: com.zerocached.thumbnail
+        pluginClass: ZeroCachedThumbnailPlugin
+      ios:
+        pluginClass: ZeroCachedThumbnailPlugin
+      macos:
+        pluginClass: ZeroCachedThumbnailPlugin
+      windows:
+        pluginClass: ZeroCachedThumbnailPluginCApi

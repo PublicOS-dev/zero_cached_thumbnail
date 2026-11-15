@@ -1,0 +1,7 @@
+CLAUDE.md
+.gitignore
+.idea/
+.vscode/
+*.iml
+.DS_Store
+test/fixtures/
