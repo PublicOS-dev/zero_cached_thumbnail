@@ -1,17 +1,6 @@
 group = 'com.zerocached.thumbnail'
 version = '0.1.0'
 
-buildscript {
-    ext.kotlin_version = '1.9.0'
-    repositories {
-        google()
-        mavenCentral()
-    }
-    dependencies {
-        classpath 'com.android.tools.build:gradle:7.4.2'
-        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
-    }
-}
 
 rootProject.allprojects {
     repositories {
@@ -21,7 +10,18 @@ rootProject.allprojects {
 }
 
 apply plugin: 'com.android.library'
-apply plugin: 'kotlin-android'
+
+// AGP 9+ ships built-in Kotlin; older AGP (or an app that sets
+// android.builtInKotlin=false) needs the Kotlin Gradle Plugin applied here.
+// Same shape as workmanager_android 0.10.9.
+def agpMajor = com.android.Version.ANDROID_GRADLE_PLUGIN_VERSION.tokenize('.')[0] as int
+def builtInKotlin = agpMajor >= 9 &&
+    project.findProperty('android.builtInKotlin')?.toString() != 'false'
+if (!builtInKotlin) {
+    // Left commented out: Flutter's KGP check reads this line as text and warns
+    // even though it never runs on AGP 9 with built-in Kotlin.
+    // apply plugin: 'kotlin-android'
+}
 
 android {
     namespace 'com.zerocached.thumbnail'
@@ -32,15 +32,19 @@ android {
         targetCompatibility JavaVersion.VERSION_1_8
     }
 
-    kotlinOptions {
-        jvmTarget = '1.8'
-    }
-
     sourceSets {
         main.java.srcDirs += 'src/main/kotlin'
     }
 
     defaultConfig {
         minSdkVersion 21
+    }
+}
+
+// kotlinOptions inside android {} is gone in AGP 9 / an error in Kotlin 2.4:
+// configure the compiler through the kotlin extension instead.
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_1_8
     }
 }
