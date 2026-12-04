@@ -11,17 +11,10 @@ rootProject.allprojects {
 
 apply plugin: 'com.android.library'
 
-// AGP 9+ ships built-in Kotlin; older AGP (or an app that sets
-// android.builtInKotlin=false) needs the Kotlin Gradle Plugin applied here.
-// Same shape as workmanager_android 0.10.9.
-def agpMajor = com.android.Version.ANDROID_GRADLE_PLUGIN_VERSION.tokenize('.')[0] as int
-def builtInKotlin = agpMajor >= 9 &&
-    project.findProperty('android.builtInKotlin')?.toString() != 'false'
-if (!builtInKotlin) {
-    // Left commented out: Flutter's KGP check reads this line as text and warns
-    // even though it never runs on AGP 9 with built-in Kotlin.
-    // apply plugin: 'kotlin-android'
-}
+// No Kotlin Gradle Plugin is applied here. On AGP 9 Kotlin is built in, and
+// when an app turns that off (android.builtInKotlin=false) Flutter 3.44+
+// applies the plugin to this project itself. That is why pubspec.yaml asks
+// for Flutter 3.44.0 or later.
 
 android {
     namespace 'com.zerocached.thumbnail'
